@@ -1,0 +1,11 @@
+Flask==3.0.3
+Flask-Cors==4.0.1
+Flask-SQLAlchemy==3.1.1
+Werkzeug==3.0.3
+pandas==2.2.3
+numpy==1.26.4
+scikit-learn==1.5.1
+tensorflow==2.16.1
+mlxtend==0.23.1
+matplotlib==3.9.2
+joblib==1.4.2

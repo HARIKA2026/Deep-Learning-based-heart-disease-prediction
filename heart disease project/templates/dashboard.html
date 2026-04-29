@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <h2>🫀 Heart Disease Prediction</h2>
+        </div>
+        <nav class="topbar-right">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#prediction">Prediction</a>
+            <a href="#history">History</a>
+
+            <a href="/all_risk_patterns" style="
+                padding:10px 16px;
+                border-radius:10px;
+                background: linear-gradient(135deg, #ff9800, #ff5722);
+                color:white;
+                font-weight:600;
+                text-decoration:none;
+            ">
+                Risk Patterns
+            </a>
+
+            <a href="/logout" class="logout-btn">Logout</a>
+        </nav>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="hero" class="hero-section">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>Deep Learning Based Heart Disease Prediction</h1>
+                <p>
+                    Predict whether heart disease is present or absent using
+                    conditional probability, a multi-level custom CNN model,
+                    and association analysis for risk factors.
+                </p>
+                <a href="#prediction" class="hero-btn">Start Prediction</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="about" class="info-section">
+        <div class="section-header">
+            <h2>About the Project</h2>
+            <p>This system uses 13 clinical features to predict heart disease risk.</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Dataset Inputs</h3>
+                <p>
+                    The model uses age, sex, chest pain type, blood pressure,
+                    cholesterol, fasting blood sugar, ECG results, maximum heart rate,
+                    exercise angina, ST depression, slope, number of vessels, and thallium test.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Prediction Engine</h3>
+                <p>
+                    A custom multi-level CNN model is used to learn patterns
+                    from the clinical inputs and predict whether heart disease is present.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Risk Analysis</h3>
+                <p>
+                    The project also explains risk using conditional probability
+                    and association rules to highlight major contributing factors.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PREDICTION SECTION ================= -->
+    <section id="prediction" class="prediction-section">
+        <div class="section-header">
+            <h2>Patient Prediction Form</h2>
+            <p>Enter the patient clinical data clearly and accurately.</p>
+        </div>
+
+        <div class="prediction-layout">
+
+            <!-- FORM CARD -->
+            <div class="glass-card form-card">
+                <h3>Clinical Input Details</h3>
+
+                <form id="predictionForm">
+
+                    <div class="form-group-section">
+                        <h4>Basic Information</h4>
+
+                        <label>Age</label>
+                        <input type="number" id="age" min="30" max="100" required>
+
+                        <label>Sex</label>
+                        <select id="sex">
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group-section">
+                        <h4>Symptom Details</h4>
+
+                        <label>Chest Pain Type</label>
+                        <select id="cp">
+                            <option value="1">Typical Angina</option>
+                            <option value="2">Atypical Angina</option>
+                            <option value="3">Non-anginal Pain</option>
+                            <option value="4">Asymptomatic</option>
+                        </select>
+
+                        <label>Exercise Angina (Chest pain during exercise)</label>
+                        <select id="angina">
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group-section">
+                        <h4>Clinical Measurements</h4>
+
+                        <label>Blood Pressure (mmHg)</label>
+                        <input type="number" id="bp" min="80" max="200" placeholder="Systolic blood pressure" required>
+
+                        <label>Cholesterol (mg/dL)</label>
+                        <input type="number" id="chol" min="100" max="600" placeholder="Cholesterol level" required>
+
+                        <label>Max Heart Rate (bpm)</label>
+                        <input type="number" id="hr" min="60" max="220" placeholder="Maximum heart rate achieved" required>
+
+                        <label>ST Depression</label>
+                        <input type="number" step="0.1" id="oldpeak" min="0" max="10" placeholder="ST depression value from ECG" required>
+                    </div>
+
+                    <div class="form-group-section">
+                        <h4>Test Results</h4>
+
+                        <label>Fasting Blood Sugar</label>
+                        <select id="fbs">
+                            <option value="1">&gt; 120 mg/dL</option>
+                            <option value="0">≤ 120 mg/dL</option>
+                        </select>
+
+                        <label>(ECG)Electrocardiographic Result</label>
+                        <select id="ecg">
+                            <option value="0">Normal</option>
+                            <option value="1">ST-T abnormality</option>
+                            <option value="2">Left ventricular hypertrophy</option>
+                        </select>
+
+                        <label>Slope (ST segment)</label>
+                        <select id="slope">
+                            <option value="1">Upsloping</option>
+                            <option value="2">Flat</option>
+                            <option value="3">Downsloping</option>
+                        </select>
+
+                        <label>Number of Vessels</label>
+                        <select id="ca">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                        </select>
+
+                        <label>Thallium</label>
+                        <select id="thal">
+                            <option value="3">Normal</option>
+                            <option value="6">Fixed defect</option>
+                            <option value="7">Reversible defect</option>
+                        </select>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="button" onclick="previewInputs()">Preview</button>
+                        <button type="button" onclick="predictDisease()">Predict Disease</button>
+                        <button type="button" onclick="clearFormAndOutput()">Clear</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- RESULT SIDE -->
+            <div class="result-column">
+                <div class="glass-card">
+                    <h3>Prediction Result</h3>
+                    <div id="resultBox">Waiting for prediction...</div>
+                </div>
+
+                <div class="glass-card">
+                    <h3>Probability Chart</h3>
+                    <canvas id="probChart" width="300" height="220"></canvas>
+                </div>
+
+                <div class="glass-card">
+                    <h3>Feature Summary</h3>
+                    <div id="summaryBox">No data entered yet.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= HISTORY SECTION ================= -->
+    <section id="history" class="history-section">
+        <div class="section-header">
+            <h2>Recent Prediction History</h2>
+            <p>Latest patient predictions stored in the system.</p>
+        </div>
+
+        <div class="glass-card">
+            {% if history %}
+                <div class="history-table-wrapper">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Record ID</th>
+                                <th>Age</th>
+                                <th>Sex</th>
+                                <th>Chest Pain</th>
+                                <th>BP</th>
+                                <th>Cholesterol</th>
+                                <th>FBS</th>
+                                <th>ECG</th>
+                                <th>Max HR</th>
+                                <th>Angina</th>
+                                <th>ST Depression</th>
+                                <th>Slope</th>
+                                <th>Vessels</th>
+                                <th>Thallium</th>
+                                <th>Disease</th>
+                                <th>Risk Level</th>
+                                <th>Probability</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            {% for row in history %}
+                            <tr>
+                                <td>{{ row.account_record_id }}</td>
+                                <td>{{ row.age|int if row.age == row.age|int else row.age }}</td>
+
+                                <td>
+                                    {% if row.sex|int == 1 %}Male
+                                    {% elif row.sex|int == 0 %}Female
+                                    {% else %}{{ row.sex }}{% endif %}
+                                </td>
+
+                                <td>
+                                    {% if row.cp|int == 1 %}Typical Angina
+                                    {% elif row.cp|int == 2 %}Atypical Angina
+                                    {% elif row.cp|int == 3 %}Non-anginal Pain
+                                    {% elif row.cp|int == 4 %}Asymptomatic
+                                    {% else %}{{ row.cp }}{% endif %}
+                                </td>
+
+                                <td>{{ row.bp|int if row.bp == row.bp|int else row.bp }}</td>
+                                <td>{{ row.chol|int if row.chol == row.chol|int else row.chol }}</td>
+
+                                <td>
+                                    {% if row.fbs|int == 1 %}&gt; 120
+                                    {% elif row.fbs|int == 0 %}≤ 120
+                                    {% else %}{{ row.fbs }}{% endif %}
+                                </td>
+
+                                <td>
+                                    {% if row.ecg|int == 0 %}Normal
+                                    {% elif row.ecg|int == 1 %}ST-T abnormality
+                                    {% elif row.ecg|int == 2 %}Left ventricular hypertrophy
+                                    {% else %}{{ row.ecg }}{% endif %}
+                                </td>
+
+                                <td>{{ row.hr|int if row.hr == row.hr|int else row.hr }}</td>
+
+                                <td>
+                                    {% if row.angina|int == 1 %}Yes
+                                    {% elif row.angina|int == 0 %}No
+                                    {% else %}{{ row.angina }}{% endif %}
+                                </td>
+
+                                <td>{{ row.oldpeak }}</td>
+
+                                <td>
+                                    {% if row.slope|int == 1 %}Upsloping
+                                    {% elif row.slope|int == 2 %}Flat
+                                    {% elif row.slope|int == 3 %}Downsloping
+                                    {% else %}{{ row.slope }}{% endif %}
+                                </td>
+
+                                <td>{{ row.ca|int if row.ca == row.ca|int else row.ca }}</td>
+
+                                <td>
+                                    {% if row.thal|int == 3 %}Normal
+                                    {% elif row.thal|int == 6 %}Fixed defect
+                                    {% elif row.thal|int == 7 %}Reversible defect
+                                    {% else %}{{ row.thal }}{% endif %}
+                                </td>
+
+                                <td>{{ row.disease }}</td>
+                                <td>{{ row.risk_level }}</td>
+                                <td>{{ "%.4f"|format(row.probability) }}</td>
+                                <td>{{ row.created_at }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p>No prediction history available yet.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer-section">
+        <p>© 2026 Deep Learning Based Heart Disease Prediction System</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
